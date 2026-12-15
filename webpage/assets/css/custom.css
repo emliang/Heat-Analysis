@@ -633,6 +633,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .explorer-views { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 1rem; }
+.explorer-views .view-short { display: none; }
 .explorer-views button, #explorer-overview {
   font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
   padding: 0.65rem 0.85rem; border: 1px solid var(--line); background: #fff; color: var(--ink);
@@ -1209,23 +1210,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     border-left: 0;
   }
 
-  .framework-panels a {
-    overflow-x: auto;
+  .research-figure > a {
+    position: relative;
+    padding-bottom: 1.6rem;
+    cursor: zoom-in;
   }
 
-  .framework-panels img {
-    width: 680px;
-    max-width: none;
+  .research-figure > a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 1.6rem;
+    height: 1.6rem;
+    background: #ffffffeb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23236b70' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35M11 8v6M8 11h6'/%3E%3C/svg%3E") center / 1rem no-repeat;
+    pointer-events: none;
   }
 
-  .results-figure > a {
-    overflow-x: auto;
-  }
-
-  .results-figure img {
-    width: 780px;
-    max-width: none;
-  }
+  .explorer-views { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .explorer-views button { padding-inline: 0.2rem; }
+  .explorer-views .view-full { display: none; }
+  .explorer-views .view-short { display: inline; }
 
   .research-figure figcaption {
     margin-right: 1rem;

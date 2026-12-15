@@ -18,8 +18,6 @@
 }
 @media (max-width: 600px) {
   .framework-step .research-figure { width: 100%; margin-left: 0; }
-  .framework-step .research-figure > a { overflow-x: auto; }
-  .framework-step .research-figure img { display: block; min-width: 680px; max-width: none; }
 }
 .model-open { display: flex; justify-content: space-between; gap: 1rem; width: 100%; margin-top: auto; padding: 1.25rem 0 0; border: 0; background: none; color: var(--heat); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .model-open span { font-size: 1.3rem; }

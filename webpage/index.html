@@ -6,9 +6,9 @@
   <meta name="description" content="Explore how HEAT-Analysis connects extreme-weather fields with electricity use, power-plant output and transmission-line heating across European grid representations.">
   <title>HEAT-Analysis | Heatwave-induced capacity bottlenecks in European electricity grids</title>
   <link rel="icon" type="image/png" href="images/heat-analysis-heat-front.png">
-  <link rel="stylesheet" href="assets/css/custom.css?v=20261022-10">
+  <link rel="stylesheet" href="assets/css/custom.css?v=20261215-1">
   <script src="assets/js/navigation.js?v=20261022-1" defer></script>
-  <link rel="stylesheet" href="assets/css/model-details.css?v=20261026-1">
+  <link rel="stylesheet" href="assets/css/model-details.css?v=20261215-1">
   <script src="assets/js/model-details.js?v=20261026-1" defer></script>
   <script src="assets/js/grid-explorer.js?v=20261017-3" defer></script>
 </head>
@@ -181,7 +181,7 @@
         <div class="section-intro wide">
           <p class="eyebrow dark">The framework</p>
           <h2 id="framework-title">Turning weather fields into a grid stress test</h2>
-          <p>For each projected heatwave hour, the model tests whether the represented grid can meet demand under the corresponding weather conditions.</p>
+          <p>The framework connects weather-driven changes in electricity demand, generation and transmission with the physical constraints of grid operation.</p>
         </div>
         <div class="framework-flow">
           <section class="framework-step" aria-labelledby="workflow-title">
@@ -191,7 +191,7 @@
               <img src="images/framework_update_2025.png" alt="Framework linking heatwaves to demand, generation, transmission thermal limits, storage and power grids" width="2488" height="1073">
             </a>
             </figure>
-            <p>For each projected heatwave hour, we combine the weather-dependent inputs with the represented network, generation and storage configuration. We solve an independent grid-operation problem within the modelled operating limits to determine generation, power flows and any unmet demand, recorded as load shedding.</p>
+            <p>For each projected heatwave hour, we combine weather-dependent inputs with the network, generation and storage configuration. The model solves each hour independently to determine generation, power flows and any unmet demand, recorded as load shedding.</p>
             <details><summary>Workflow details</summary>
               <h4 class="workflow-subtitle">Constructing future heatwave weather</h4>
               <p>We start with historical weather records (ERA5) for selected heat events in 2019, 2022 and 2024. For temperature, we take the difference between each historical heatwave and its reference weather, then add it to the future reference climate. We use bias-corrected projections for 2026&ndash;2030 (C3S/CORDEX, under the RCP 4.5 climate scenario). This carries the historical event's hourly and spatial temperature pattern into a future climate setting. Changes in solar irradiance and wind speed are also transferred to their future reference conditions.</p>
@@ -229,9 +229,9 @@
           <p>Start with one projected heatwave hour: 13:00 on 24 July 2030 in the represented Spanish grid. The map brings together the network configuration, weather conditions and solved grid operation.</p>
         </div>
         <div class="explorer-views" role="group" aria-label="Explorer view">
-          <button type="button" data-grid-view="grid" aria-pressed="false">Grid configuration</button>
-          <button type="button" data-grid-view="heat" aria-pressed="false">Heatwave conditions</button>
-          <button type="button" data-grid-view="solved" aria-pressed="true">Solved operation</button>
+          <button type="button" data-grid-view="grid" aria-pressed="false"><span class="view-full">Grid configuration</span><span class="view-short">Grid</span></button>
+          <button type="button" data-grid-view="heat" aria-pressed="false"><span class="view-full">Heatwave conditions</span><span class="view-short">Weather</span></button>
+          <button type="button" data-grid-view="solved" aria-pressed="true"><span class="view-full">Solved operation</span><span class="view-short">Operation</span></button>
         </div>
         <div class="explorer-toolbar">
           <div class="explorer-layers" role="group" aria-label="Map layers">
@@ -326,16 +326,16 @@
         </figure>
         <div class="finding-grid">
           <article>
-            <h3>Heat exposure varies across grids</h3>
-            <p>The temperature distributions show that the represented grids experience different heat conditions across the projected scenarios.</p>
+            <h3>Heatwave temperatures</h3>
+            <p>The distributions show national spatial mean air temperatures across the 480 projected heatwave hours for each grid.</p>
           </article>
           <article>
-            <h3>Unmet demand is unevenly distributed</h3>
-            <p>The French, Spanish and Italian grid models show greater load shedding, while several other represented systems remain less affected under the tested conditions.</p>
+            <h3>Load shedding</h3>
+            <p>The simulations show how the share of unmet electricity demand varies across grid configurations and heatwave conditions.</p>
           </article>
           <article>
-            <h3>Transmission capacity responds differently</h3>
-            <p>The available line-capacity distributions vary across grids, reflecting differences in weather exposure and the represented transmission networks.</p>
+            <h3>Available line capacity</h3>
+            <p>Available transmission capacity is expressed as a percentage of nominal capacity. The distributions capture variation across individual lines and simulated heatwave hours.</p>
           </article>
         </div>
       </div>
@@ -350,15 +350,15 @@
         <div class="scope-copy">
           <div class="interpretation-row">
             <h3>What the results show</h3>
-            <p>Heat can constrain electricity supply through demand, generation and transmission at the same time. Considering these effects together reveals local bottlenecks that simpler grid models can miss, while cross-border connections provide relief only where neighbouring systems and connecting lines retain spare capacity.</p>
+            <p>Similar average line temperatures can mask local bottlenecks. Accounting for these constraints changes how much demand the grid can serve during extreme heat. Cross-border connections can help when neighbouring systems have spare power and the network can deliver it where needed.</p>
           </div>
           <div class="interpretation-row">
             <h3>Scope and limitations</h3>
-            <p>The findings describe the represented grids under the tested heatwave conditions, not predictions of national outages. They depend on the public-data infrastructure baseline and the climate, demand and operational assumptions. Future investment and changes in grid operation could alter these outcomes.</p>
+            <p>The findings describe how the modelled grids respond to the selected heatwave scenarios. They are not forecasts of national outages. Future investment, changes in electricity demand and different operating practices could alter these outcomes.</p>
           </div>
           <div class="interpretation-row">
             <h3>Future directions</h3>
-            <p>More detailed grid and cost data would support comparisons of adaptation options, including demand response, transmission reinforcement, targeted storage and cross-border support. Alternative climate scenarios and multi-period modelling could extend the assessment to other weather conditions and storage operation over time.</p>
+            <p>The framework can be used to explore adaptation options, including demand response, grid reinforcement and targeted storage deployment. More detailed infrastructure data and multi-period modelling would help assess how these measures perform throughout a heatwave.</p>
           </div>
         </div>
       </div>
