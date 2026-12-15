@@ -6,8 +6,8 @@
   <meta name="description" content="Explore how HEAT-Analysis connects extreme-weather fields with electricity use, power-plant output and transmission-line heating across European grid representations.">
   <title>HEAT-Analysis | Heatwave-induced capacity bottlenecks in European electricity grids</title>
   <link rel="icon" type="image/png" href="images/heat-analysis-heat-front.png">
-  <link rel="stylesheet" href="assets/css/custom.css?v=20261215-1">
-  <script src="assets/js/navigation.js?v=20261022-1" defer></script>
+  <link rel="stylesheet" href="assets/css/custom.css?v=20261215-3">
+  <script src="assets/js/navigation.js?v=20261215-2" defer></script>
   <link rel="stylesheet" href="assets/css/model-details.css?v=20261215-1">
   <script src="assets/js/model-details.js?v=20261026-1" defer></script>
   <script src="assets/js/grid-explorer.js?v=20261017-3" defer></script>
@@ -21,12 +21,8 @@
       HEAT-Analysis
     </a>
     <nav id="primary-navigation" aria-label="Primary navigation">
-      <a href="#framework">Framework</a>
-      <a href="#explorer">Explorer</a>
-      <a href="#comparison">Comparison</a>
-      <a href="#findings">Findings</a>
-      <a href="#scope">Interpretation</a>
-      <a href="#notebooks">Notebooks</a>
+      <a href="#top" aria-current="page">Study</a>
+      <a href="digest/index.html">Digest</a>
     </nav>
     <a class="header-link header-code" href="https://github.com/emliang/Heat-Analysis" target="_blank" rel="noreferrer">View code</a>
     <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation" title="Open navigation"><span aria-hidden="true">☰</span></button>
@@ -45,7 +41,23 @@
       <p class="hero-credit">AI-generated editorial illustration, shown for context rather than as a record of an outage.</p>
     </section>
 
-    <section class="context-section" aria-labelledby="context-title">
+    <nav class="study-nav" aria-label="In this study">
+      <div class="page-width">
+        <label for="chapter">In this study</label>
+        <select id="chapter"></select>
+        <div class="chapters">
+          <a href="#overview" aria-current="location">Overview</a>
+          <a href="#framework">Framework</a>
+          <a href="#explorer">Explorer</a>
+          <a href="#comparison">Comparison</a>
+          <a href="#findings">Findings</a>
+          <a href="#scope">Interpretation</a>
+          <a href="#notebooks">Notebooks</a>
+        </div>
+      </div>
+    </nav>
+
+    <section id="overview" class="context-section" aria-labelledby="context-title">
       <div class="page-width">
         <div class="context-heading">
           <div>

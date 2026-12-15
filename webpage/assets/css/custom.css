@@ -151,12 +151,12 @@ h3 {
   opacity: 0.82;
 }
 
-.site-header nav a[aria-current="location"] {
+.site-header nav a[aria-current="page"] {
   opacity: 1;
   font-weight: 700;
 }
 
-.site-header nav a[aria-current="location"]::after {
+.site-header nav a[aria-current="page"]::after {
   content: "";
   position: absolute;
   inset: auto 0 0.55rem;
@@ -166,13 +166,88 @@ h3 {
 
 .nav-toggle { display: none; }
 
-main section[id] { scroll-margin-top: 90px; }
+.study-nav {
+  position: sticky;
+  top: 66px;
+  z-index: 40;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.study-nav .page-width, .chapters, .topics:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.study-nav .page-width { justify-content: space-between; min-height: 52px; }
+.study-nav label { font-size: .75rem; text-transform: uppercase; font-weight: 750; color: var(--heat); }
+.study-nav select { display: none; }
+.chapters a, .topics button {
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+  padding: .85rem 0;
+  text-decoration: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.chapters a:hover, .topics button:hover { color: var(--heat); }
+.chapters [aria-current], .topics [aria-pressed="true"] {
+  color: var(--ink);
+  box-shadow: inset 0 -3px var(--heat);
+}
+main section[id] { scroll-margin-top: 126px; }
 
-@media (max-width: 1200px) and (min-width: 1101px) {
-  .site-header nav { gap: 1rem; }
+.digest { max-width: 1060px; padding-block: 4rem; }
+.digest h1 { font-size: 3.2rem; color: var(--ink); margin: 0 0 .75rem; }
+.digest > p { font-size: 1.2rem; margin-bottom: 2rem; }
+.digest p:not(.eyebrow) { color: var(--muted); }
+.digest article:not([hidden]) {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 3rem;
+  align-items: start;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+}
+.paper-meta { font-size: .95rem; padding-top: .25rem; }
+.paper-meta .eyebrow { margin-bottom: .6rem; }
+[data-topic="Adaptation"] .eyebrow { color: var(--cool); }
+[data-topic="Power systems"] .eyebrow { color: var(--blue); }
+.paper-meta span { display: block; }
+.digest article > a { grid-column: 1; color: var(--blue); font-size: .92rem; font-weight: 650; text-underline-offset: .2em; }
+.paper-copy { grid-column: 2; grid-row: 1 / 3; }
+.digest h2 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 .45rem; }
+.digest h2 a { color: inherit; text-decoration: none; }
+.digest h2 a:hover { color: var(--heat); }
+.digest .byline { font-size: .92rem; font-weight: 600; margin-bottom: .8rem; }
+.digest summary { color: var(--cool); cursor: pointer; font-size: .95rem; font-weight: 650; }
+.digest details p { margin: .6rem 0 0; padding-left: 1rem; border-left: 2px solid var(--line); }
+@media (max-width: 960px) {
+  .chapters { display: none; }
+  .study-nav select { display: block; font: inherit; font-size: .92rem; font-weight: 650; color: var(--ink); background: white; border: 0; padding: .6rem 0; }
+}
+@media (max-width: 760px) {
+  .site-header { position: relative; }
+  .study-nav { top: 0; }
+  main section[id] { scroll-margin-top: 60px; }
+  .digest { padding-block: 2rem; }
+  .digest h1 { font-size: 2.15rem; }
+  .digest > p { font-size: 1rem; margin-bottom: 1rem; }
+  .digest article:not([hidden]) { grid-template-columns: 1fr; gap: .75rem; padding: 1.5rem 0; }
+  .paper-meta { font-size: .875rem; padding: 0; }
+  .digest .paper-meta p { margin: 0; }
+  .paper-meta span { display: inline; }
+  .paper-meta span::before { content: "· "; }
+  .paper-copy { grid-column: auto; grid-row: auto; }
+  .digest h2 { font-size: 1.4rem; }
+  .topics:not([hidden]) { gap: 0 .75rem; flex-wrap: wrap; }
+  .topics button { font-size: .8rem; }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 760px) {
   .site-header {
     grid-template-columns: 1fr auto auto;
     gap: 0.75rem;
@@ -189,7 +264,7 @@ main section[id] { scroll-margin-top: 90px; }
   }
   .site-header nav.is-open { display: flex; flex-direction: column; gap: 0; }
   .site-header nav a { padding: 0.65rem 0; min-height: 44px; }
-  .site-header nav a[aria-current="location"]::after { bottom: 0.25rem; right: auto; width: 28px; }
+  .site-header nav a[aria-current="page"]::after { bottom: 0.25rem; right: auto; width: 28px; }
   .nav-toggle {
     display: inline-flex;
     align-items: center;

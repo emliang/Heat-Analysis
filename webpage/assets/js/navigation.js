@@ -2,9 +2,7 @@
   const header = document.querySelector('.site-header');
   const nav = document.getElementById('primary-navigation');
   const toggle = header.querySelector('.nav-toggle');
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
-  const sections = links.map(link => document.querySelector(link.hash));
-  const compact = window.matchMedia('(max-width: 1100px)');
+  const compact = window.matchMedia('(max-width: 760px)');
 
   function setOpen(open) {
     nav.classList.toggle('is-open', open);
@@ -35,13 +33,24 @@
   });
   compact.addEventListener('change', () => setOpen(false));
 
+  const study = document.querySelector('.study-nav');
+  if (!study) return;
+  const links = [...study.querySelectorAll('a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  const picker = study.querySelector('select');
+  links.forEach(link => picker.add(new Option(link.textContent, link.hash)));
+  picker.addEventListener('change', () => { location.hash = picker.value; });
+
   function updateCurrent() {
     // Use one reading line so section boundaries do not produce competing highlights.
-    const readingLine = Math.max(header.offsetHeight + 24, window.innerHeight * 0.25);
-    let current = -1;
+    const top = parseFloat(getComputedStyle(study).top);
+    const readingLine = Math.max(top + study.offsetHeight + 24, window.innerHeight * 0.25);
+    let current = 0;
     sections.forEach((section, index) => {
       if (section.getBoundingClientRect().top <= readingLine) current = index;
     });
+    if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = links.length - 1;
+    if (picker.selectedIndex !== current) picker.selectedIndex = current;
     links.forEach((link, index) => {
       if (index === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
